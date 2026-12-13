@@ -395,40 +395,40 @@ if start_btn:
             gol1 = np.random.choice([0, 1], p=[1 - min(pr1, 0.99), min(pr1, 0.99)])
             gol2 = np.random.choice([0, 1], p=[1 - min(pr2, 0.99), min(pr2, 0.99)])
 
-          if gol1 == 1:
-              a += 1
-              strzaly1 += 1
-              celne1 += 1
-              strzelec = wylosuj_strzelca(kadra1)
-              if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
-                  xg1 += 0.76
-                  strzelcy1.append(f"⚽ {strzelec} {etykieta} (k.)")
-                  wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team1}) – {a}:{b}")
-              else:
-                  xg1 += np.random.uniform(0.18, 0.76)
-                  strzelcy1.append(f"⚽ {strzelec} {etykieta}")
-                  wydarzenia.append(f"- **{etykieta}** ⚽ **GOOOL! {strzelec}** ({team1}) – {a}:{b}")
+            if gol1 == 1:
+                a += 1
+                strzaly1 += 1
+                celne1 += 1
+                strzelec = wylosuj_strzelca(kadra1)
+                if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
+                    xg1 += 0.76
+                    strzelcy1.append(f"⚽ {strzelec} {etykieta} (k.)")
+                    wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team1}) – {a}:{b}")
+                else:
+                    xg1 += np.random.uniform(0.18, 0.76)
+                    strzelcy1.append(f"⚽ {strzelec} {etykieta}")
+                    wydarzenia.append(f"- **{etykieta}** ⚽ **GOOOL! {strzelec}** ({team1}) – {a}:{b}")
 
-          if gol2 == 1:
-              b += 1
-              strzaly2 += 1
-              celne2 += 1
-              strzelec = wylosuj_strzelca(kadra2)
-              if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
-                  xg2 += 0.76
-                  strzelcy2.append(f"⚽ {strzelec} {etykieta} (k.)")
-                  wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team2}) – {a}:{b}")
-              else:
-                  xg2 += np.random.uniform(0.18, 0.76)
-                  strzelcy2.append(f"⚽ {strzelec} {etykieta}")
-                  wydarzenia.append(f"- **{etykieta}** ⚽ **GOOOL! {strzelec}** ({team2}) – {a}:{b}")
+            if gol2 == 1:
+                b += 1
+                strzaly2 += 1
+                celne2 += 1
+                strzelec = wylosuj_strzelca(kadra2)
+                if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
+                    xg2 += 0.76
+                    strzelcy2.append(f"⚽ {strzelec} {etykieta} (k.)")
+                    wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team2}) – {a}:{b}")
+                else:
+                    xg2 += np.random.uniform(0.18, 0.76)
+                    strzelcy2.append(f"⚽ {strzelec} {etykieta}")
+                    wydarzenia.append(f"- **{etykieta}** ⚽ **GOOOL! {strzelec}** ({team2}) – {a}:{b}")
 
 
             odswiez_widok(etykieta, f"Doliczony czas gry (+{liczba_minut} min)")
             if opoznienie > 0:
                 time.sleep(opoznienie)
         return pr1, pr2
-       # Pętla główna meczu (minuty 1-120)
+# Pętla główna meczu (minuty 1-120)
     for i in range(1, 121):
         czerw1, czerw2 = 0, 0
 
@@ -534,35 +534,34 @@ if start_btn:
         posiadanie_suma1 += chwilowe_pos1
         posiadanie_suma2 += (1.0 - chwilowe_pos1)
 
-
-      if gol1 == 1:
-          a += 1
-          strzaly1 += 1
-          celne1 += 1
-          strzelec = wylosuj_strzelca(kadra1)
-          if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
-              xg1 += 0.76
-              strzelcy1.append(f"⚽ {strzelec} {i}' (k.)")
-              wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team1}) – {a}:{b}")
-          else:
-              xg1 += np.random.uniform(0.18, 0.76)
-              strzelcy1.append(f"⚽ {strzelec} {i}'")
-              wydarzenia.append(f"- **{i}'** ⚽ **GOOOL! {strzelec}** ({team1}) – {a}:{b}")
-      elif gol2 == 1:
-          b += 1
-          strzaly2 += 1
-          celne2 += 1
-          strzelec = wylosuj_strzelca(kadra2)
-          if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
-              xg2 += 0.76
-              strzelcy2.append(f"⚽ {strzelec} {i}' (k.)")
-              wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team2}) – {a}:{b}")
-          else:
-              xg2 += np.random.uniform(0.18, 0.76)
-              strzelcy2.append(f"⚽ {strzelec} {i}'")
-              wydarzenia.append(f"- **{i}'** ⚽ **GOOOL! {strzelec}** ({team2}) – {a}:{b}")
-
+        if gol1 == 1:
+            a += 1
+            strzaly1 += 1
+            celne1 += 1
+            strzelec = wylosuj_strzelca(kadra1)
+            if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
+                xg1 += 0.76
+                strzelcy1.append(f"⚽ {strzelec} {i}' (k.)")
+                wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team1}) – {a}:{b}")
+            else:
+                xg1 += np.random.uniform(0.18, 0.76)
+                strzelcy1.append(f"⚽ {strzelec} {i}'")
+                wydarzenia.append(f"- **{i}'** ⚽ **GOOOL! {strzelec}** ({team1}) – {a}:{b}")
+        elif gol2 == 1:
+            b += 1
+            strzaly2 += 1
+            celne2 += 1
+            strzelec = wylosuj_strzelca(kadra2)
+            if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
+                xg2 += 0.76
+                strzelcy2.append(f"⚽ {strzelec} {i}' (k.)")
+                wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team2}) – {a}:{b}")
+            else:
+                xg2 += np.random.uniform(0.18, 0.76)
+                strzelcy2.append(f"⚽ {strzelec} {i}'")
+                wydarzenia.append(f"- **{i}'** ⚽ **GOOOL! {strzelec}** ({team2}) – {a}:{b}")
         else:
+
             p_karny_pudlo = [0.9996, 0.0004] if i != 90 else [0.9976, 0.0024]
             if np.random.choice([0, 1], p=p_karny_pudlo) == 1:
                 skrrt_k = np.array([pr2 / (pr1 + pr2), pr1 / (pr1 + pr2)])
