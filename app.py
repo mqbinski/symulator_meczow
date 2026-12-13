@@ -235,6 +235,11 @@ if start_btn:
     a, b = 0, 0
     czerwona1, czerwona2 = 0, 0
     wydarzenia = []
+    xg1, xg2 = 0.0, 0.0
+    strzaly1, strzaly2 = 0, 0
+    celne1, celne2 = 0, 0
+    posiadanie_suma1, posiadanie_suma2 = 0.0, 0.0
+
 
     tablica_placeholder = st.empty()
     status_placeholder = st.empty()
@@ -429,8 +434,33 @@ if start_btn:
                     wydarzenia.append(f"- **{i}'** ❌ Niewykorzystany rzut karny przez **{team1}**!")
                 else:
                     wydarzenia.append(f"- **{i}'** ❌ Niewykorzystany rzut karny przez **{team2}**!")
+        
+
+        # Aktualizacja statystyk minutowych (xG, posiadanie, strzały)
+        xg1 += pr1
+        xg2 += pr2
+        udzial1 = pr1 / (pr1 + pr2)
+        posiadanie_suma1 += 0.5 + (udzial1 - 0.5) * 0.45
+        posiadanie_suma2 += 0.5 - (udzial1 - 0.5) * 0.45
+
+        if gol1 == 1:
+            strzaly1 += 1
+            celne1 += 1
+        elif np.random.rand() < min(pr1 * 8.5, 0.85):
+            strzaly1 += 1
+            if np.random.rand() < 0.36:
+                celne1 += 1
+
+        if gol2 == 1:
+            strzaly2 += 1
+            celne2 += 1
+        elif np.random.rand() < min(pr2 * 8.5, 0.85):
+            strzaly2 += 1
+            if np.random.rand() < 0.36:
+                celne2 += 1
 
         odswiez_widok(f"{i}'")
+
         if opoznienie > 0:
             time.sleep(opoznienie)
 
@@ -540,6 +570,27 @@ if start_btn:
 
     if not wydarzenia:
         wydarzenia_placeholder.write("Brak kluczowych wydarzeń (bramek i kartek) w tym spotkaniu.")
+
+    # Obliczenie końcowego posiadania piłki
+    pos1 = int(round((posiadanie_suma1 / (posiadanie_suma1 + posiadanie_suma2)) * 100))
+    pos2 = 100 - pos1
+
+    st.subheader("📊 Statystyki meczu")
+    stat_dane = [
+        ("Oczekiwane gole (xG)", f"{xg1:.2f}", f"{xg2:.2f}"),
+        ("Posiadanie piłki", f"{pos1}%", f"{pos2}%"),
+        ("Strzały ogółem", str(strzaly1), str(strzaly2)),
+        ("Strzały celne", str(celne1), str(celne2)),
+        ("Czerwone kartki", str(czerwona1), str(czerwona2)),
+    ]
+
+    for nazwa_stat, wart1, wart2 in stat_dane:
+        c1, c2, c3 = st.columns([1, 2, 1])
+        c1.markdown(f"<p style='text-align: center; font-weight: bold;'>{wart1}</p>", unsafe_allow_html=True)
+        c2.markdown(f"<p style='text-align: center; color: gray;'>{nazwa_stat}</p>", unsafe_allow_html=True)
+        c3.markdown(f"<p style='text-align: center; font-weight: bold;'>{wart2}</p>", unsafe_allow_html=True)
+
+
 
     with st.expander("📊 Zaawansowane statystyki modelu"):
         col_s1, col_s2 = st.columns(2)
