@@ -484,7 +484,7 @@ if start_btn:
         szansa_strzal1 = min((pr1 / obrona2) * inicjatywa1 * 6, 0.85)
         if gol1 == 0 and np.random.rand() < szansa_strzal1:
             strzaly1 += 1
-            if np.random.rand() < 0.36 * obrona2:
+            if np.random.rand() < 0.27 * obrona2:
                 celne1 += 1
                 xg1 += np.random.uniform(0.08, 0.32) * obrona2
             else:
@@ -493,7 +493,7 @@ if start_btn:
         szansa_strzal2 = min((pr2 / obrona1) * inicjatywa2 * 6, 0.85)
         if gol2 == 0 and np.random.rand() < szansa_strzal2:
             strzaly2 += 1
-            if np.random.rand() < 0.36 * obrona1:
+            if np.random.rand() < 0.27 * obrona1:
                 celne2 += 1
                 xg2 += np.random.uniform(0.08, 0.32) * obrona1
             else:
