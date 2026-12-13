@@ -113,6 +113,70 @@ SLOWNIK_DRUZYN = {}
 for druzyny_w_lidze in LIGI_I_DRUZYNY.values():
     SLOWNIK_DRUZYN.update(druzyny_w_lidze)
 
+ZAWODNICY = {
+    "Polska": ["R. Lewandowski", "P. Zieliński", "K. Świderski", "N. Zalewski", "S. Szymański", "J. Kiwior"],
+    "Francja": ["K. Mbappé", "A. Griezmann", "O. Dembélé", "M. Thuram", "B. Barcola", "A. Tchouaméni"],
+    "Anglia": ["H. Kane", "J. Bellingham", "B. Saka", "P. Foden", "C. Palmer", "D. Rice"],
+    "Hiszpania": ["L. Yamal", "N. Williams", "D. Olmo", "Á. Morata", "Rodri", "Pedri"],
+    "Niemcy": ["J. Musiala", "F. Wirtz", "K. Havertz", "N. Füllkrug", "I. Gündoğan", "J. Kimmich"],
+    "Portugalia": ["C. Ronaldo", "B. Fernandes", "R. Leão", "B. Silva", "D. Jota", "Vitinha"],
+    "Argentyna": ["L. Messi", "L. Martínez", "J. Álvarez", "A. Mac Allister", "R. De Paul", "E. Fernández"],
+    "Brazylia": ["Vinícius Júnior", "Rodrygo", "Raphinha", "Endrick", "B. Guimarães", "L. Paquetá"],
+    "Włochy": ["M. Retegui", "N. Barella", "F. Chiesa", "G. Raspadori", "L. Pellegrini", "A. Bastoni"],
+    "Holandia": ["C. Gakpo", "X. Simons", "M. Depay", "W. Weghorst", "T. Reijnders", "D. Dumfries"],
+    "Real Madryt": ["K. Mbappé", "Vinícius Júnior", "J. Bellingham", "Rodrygo", "F. Valverde", "B. Díaz"],
+    "FC Barcelona": ["R. Lewandowski", "L. Yamal", "Raphinha", "D. Olmo", "Pedri", "F. Torres"],
+    "Manchester City": ["E. Haaland", "P. Foden", "K. De Bruyne", "B. Silva", "J. Doku", "J. Gvardiol"],
+    "Liverpool": ["M. Salah", "L. Díaz", "D. Núñez", "D. Jota", "C. Gakpo", "D. Szoboszlai"],
+    "Arsenal": ["B. Saka", "K. Havertz", "M. Ødegaard", "G. Martinelli", "L. Trossard", "D. Rice"],
+    "Bayern Monachium": ["H. Kane", "J. Musiala", "M. Olise", "L. Sané", "S. Gnabry", "J. Kimmich"],
+    "Inter Mediolan": ["L. Martínez", "M. Thuram", "H. Çalhanoğlu", "N. Barella", "F. Dimarco", "M. Taremi"],
+    "Paris Saint-Germain": ["O. Dembélé", "B. Barcola", "G. Ramos", "Vitinha", "W. Zaïre-Emery", "A. Hakimi"],
+    "Legia Warszawa": ["M. Gual", "B. Kapustka", "Luquinhas", "R. Morishita", "T. Pekhart", "P. Wszołek"],
+    "Lech Poznań": ["M. Ishak", "A. Sousa", "P. Wålemark", "D. Håkans", "A. Kozubal", "R. Murawski"],
+    "Jagiellonia Białystok": ["J. Imaz", "A. Pululu", "K. Hansen", "J. Kubicki", "M. Churlinov", "T. Romanczuk"],
+    "Raków Częstochowa": ["J. Brunes", "I. López", "W. Kochergin", "J. Ameyaw", "G. Berggren", "F. Tudor"]
+}
+
+NAZWISKA_REGIONY = {
+    "Polska": ["Kowalski", "Nowak", "Wiśniewski", "Wójcik", "Kamiński", "Lewandowski", "Zieliński", "Szymański", "Dąbrowski", "Kozłowski"],
+    "Anglia": ["Smith", "Johnson", "Williams", "Brown", "Jones", "Taylor", "Wilson", "Evans", "Walker", "White"],
+    "Hiszpania": ["García", "Rodríguez", "Martínez", "López", "González", "Pérez", "Sánchez", "Ramírez", "Torres", "Ruiz"],
+    "Niemcy": ["Müller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer", "Wagner", "Becker", "Schulz", "Hoffmann"],
+    "Francja": ["Martin", "Bernard", "Dubois", "Thomas", "Robert", "Richard", "Petit", "Durand", "Leroy", "Moreau"],
+    "Włochy": ["Rossi", "Russo", "Ferrari", "Esposito", "Bianchi", "Romano", "Colombo", "Ricci", "Marino", "Greco"],
+    "Swiat": ["Silva", "Santos", "Costa", "Pereira", "Alves", "Fernandes", "Novak", "Horvat", "Kovács", "Jensen"]
+}
+
+INICJALY = ["A.", "B.", "C.", "D.", "E.", "F.", "G.", "H.", "J.", "K.", "L.", "M.", "N.", "P.", "R.", "S.", "T."]
+
+def wygeneruj_kadre_meczu(druzyna, liga):
+    if druzyna in ZAWODNICY:
+        return ZAWODNICY[druzyna]
+    if "Polska" in liga:
+        pula = NAZWISKA_REGIONY["Polska"]
+    elif "Anglia" in liga:
+        pula = NAZWISKA_REGIONY["Anglia"]
+    elif "Hiszpania" in liga or "Ameryka Płd." in liga:
+        pula = NAZWISKA_REGIONY["Hiszpania"]
+    elif "Niemcy" in liga:
+        pula = NAZWISKA_REGIONY["Niemcy"]
+    elif "Francja" in liga:
+        pula = NAZWISKA_REGIONY["Francja"]
+    elif "Włochy" in liga:
+        pula = NAZWISKA_REGIONY["Włochy"]
+    else:
+        pula = NAZWISKA_REGIONY["Swiat"]
+
+    wylosowane = np.random.choice(pula, size=6, replace=False)
+    return [f"{np.random.choice(INICJALY)} {nazwisko}" for nazwisko in wylosowane]
+
+def wylosuj_strzelca(kadra_druzyny):
+    wagi = [0.32, 0.24, 0.16, 0.12, 0.09, 0.07][:len(kadra_druzyny)]
+    wagi = np.array(wagi) / np.sum(wagi)
+    return np.random.choice(kadra_druzyny, p=wagi)
+
+
 # Nagłówek strony
 st.title("⚽ Symulator Meczu Piłkarskiego")
 st.markdown("Wybierz ligę oraz drużyny w panelu po lewej stronie, ustaw taktykę i kliknij **Rozpocznij mecz**.")
@@ -238,6 +302,9 @@ if start_btn:
     a, b = 0, 0
     czerwona1, czerwona2 = 0, 0
     wydarzenia = []
+    strzelcy1, strzelcy2 = [], []
+    kadra1 = wygeneruj_kadre_meczu(team1, liga1)
+    kadra2 = wygeneruj_kadre_meczu(team2, liga2)
     xg1, xg2 = 0.0, 0.0
     strzaly1, strzaly2 = 0, 0
     celne1, celne2 = 0, 0
@@ -251,19 +318,21 @@ if start_btn:
     def odswiez_widok(minuta_tekst, status_tekst="Mecz w toku..."):
         with tablica_placeholder.container():
             col1, col2, col3 = st.columns([2, 1, 2])
-            col1.markdown(f"<h2 style='text-align: center;'>{team1}</h2>", unsafe_allow_html=True)
+            s1_tekst = "<br>".join(strzelcy1) if strzelcy1 else ""
+            s2_tekst = "<br>".join(strzelcy2) if strzelcy2 else ""
+            col1.markdown(f"<h2 style='text-align: center; margin-bottom: 0;'>{team1}</h2><p style='text-align: center; font-size: 0.85em; color: gray;'>{s1_tekst}</p>", unsafe_allow_html=True)
             col2.markdown(
-                f"<h1 style='text-align: center; color: #1f77b4;'>{a} : {b}</h1>"
+                f"<h1 style='text-align: center; color: #1f77b4; margin-bottom: 0;'>{a} : {b}</h1>"
                 f"<p style='text-align: center;'>⏱️ {minuta_tekst}</p>",
                 unsafe_allow_html=True
             )
-            col3.markdown(f"<h2 style='text-align: center;'>{team2}</h2>", unsafe_allow_html=True)
+            col3.markdown(f"<h2 style='text-align: center; margin-bottom: 0;'>{team2}</h2><p style='text-align: center; font-size: 0.85em; color: gray;'>{s2_tekst}</p>", unsafe_allow_html=True)
         status_placeholder.info(status_tekst)
         if wydarzenia:
             wydarzenia_placeholder.markdown("\n".join(wydarzenia[::-1]))
 
     def symuluj_doliczony_czas(bazowa_minuta, liczba_minut, pr1, pr2):
-        global a, b, czerwona1, czerwona2, xg1, xg2, strzaly1, strzaly2, celne1, celne2
+        global a, b, czerwona1, czerwona2, xg1, xg2, strzaly1, strzaly2, celne1, celne2, strzelcy1, strzelcy2
         for j in range(1, liczba_minut + 1):
             etykieta = f"{bazowa_minuta}+{j}'"
             czerw1, czerw2 = 0, 0
@@ -294,7 +363,9 @@ if start_btn:
                     if np.random.choice([0, 1], p=[0.2, 0.8]) > 0:
                         b += 1
                         celne2 += 1
-                        wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** Strzela **{team2}** ({a}:{b})")
+                      strzelec = wylosuj_strzelca(kadra2)
+                      strzelcy2.append(f"⚽ {strzelec} {etykieta} (k.)")
+                      wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team2}) – {a}:{b}")
                     else:
                         wydarzenia.append(f"- **{etykieta}** ❌ Niewykorzystany rzut karny przez **{team2}**!")
 
@@ -307,7 +378,10 @@ if start_btn:
                     if np.random.choice([0, 1], p=[0.2, 0.8]) > 0:
                         a += 1
                         celne1 += 1
-                        wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** Strzela **{team1}** ({a}:{b})")
+                      strzelec = wylosuj_strzelca(kadra1)
+                      strzelcy1.append(f"⚽ {strzelec} {etykieta} (k.)")
+                      wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team1}) – {a}:{b}")
+
                     else:
                         wydarzenia.append(f"- **{etykieta}** ❌ Niewykorzystany rzut karny przez **{team1}**!")
 
@@ -321,26 +395,34 @@ if start_btn:
             gol1 = np.random.choice([0, 1], p=[1 - min(pr1, 0.99), min(pr1, 0.99)])
             gol2 = np.random.choice([0, 1], p=[1 - min(pr2, 0.99), min(pr2, 0.99)])
 
-            if gol1 == 1:
-                a += 1
-                strzaly1 += 1
-                celne1 += 1
-                if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
-                    xg1 += 0.76
-                    wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{team1}** ({a}:{b})")
-                else:
-                    xg1 += np.random.uniform(0.18, 0.76)
-                    wydarzenia.append(f"- **{etykieta}** ⚽ **GOOOL!** Trafienie dla **{team1}** ({a}:{b})")
-            if gol2 == 1:
-                b += 1
-                strzaly2 += 1
-                celne2 += 1
-                if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
-                    xg2 += 0.76
-                    wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{team2}** ({a}:{b})")
-                else:
-                    xg2 += np.random.uniform(0.18, 0.76)
-                    wydarzenia.append(f"- **{etykieta}** ⚽ **GOOOL!** Trafienie dla **{team2}** ({a}:{b})")
+          if gol1 == 1:
+              a += 1
+              strzaly1 += 1
+              celne1 += 1
+              strzelec = wylosuj_strzelca(kadra1)
+              if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
+                  xg1 += 0.76
+                  strzelcy1.append(f"⚽ {strzelec} {etykieta} (k.)")
+                  wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team1}) – {a}:{b}")
+              else:
+                  xg1 += np.random.uniform(0.18, 0.76)
+                  strzelcy1.append(f"⚽ {strzelec} {etykieta}")
+                  wydarzenia.append(f"- **{etykieta}** ⚽ **GOOOL! {strzelec}** ({team1}) – {a}:{b}")
+
+          if gol2 == 1:
+              b += 1
+              strzaly2 += 1
+              celne2 += 1
+              strzelec = wylosuj_strzelca(kadra2)
+              if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
+                  xg2 += 0.76
+                  strzelcy2.append(f"⚽ {strzelec} {etykieta} (k.)")
+                  wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team2}) – {a}:{b}")
+              else:
+                  xg2 += np.random.uniform(0.18, 0.76)
+                  strzelcy2.append(f"⚽ {strzelec} {etykieta}")
+                  wydarzenia.append(f"- **{etykieta}** ⚽ **GOOOL! {strzelec}** ({team2}) – {a}:{b}")
+
 
             odswiez_widok(etykieta, f"Doliczony czas gry (+{liczba_minut} min)")
             if opoznienie > 0:
@@ -409,7 +491,10 @@ if start_btn:
                 if np.random.choice([0, 1], p=[0.26, 0.74]) > 0:
                     b += 1
                     celne2 += 1
-                    wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** Strzela **{team2}** ({a}:{b})")
+                  strzelec = wylosuj_strzelca(kadra2)
+                  strzelcy2.append(f"⚽ {strzelec} {i}' (k.)")
+                  wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team2}) – {a}:{b}")
+
                 else:
                     wydarzenia.append(f"- **{i}'** ❌ Niewykorzystany rzut karny przez **{team2}**!")
 
@@ -422,7 +507,10 @@ if start_btn:
                 if np.random.choice([0, 1], p=[0.26, 0.74]) > 0:
                     a += 1
                     celne1 += 1
-                    wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** Strzela **{team1}** ({a}:{b})")
+                  strzelec = wylosuj_strzelca(kadra1)
+                  strzelcy1.append(f"⚽ {strzelec} {i}' (k.)")
+                  wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team1}) – {a}:{b}")
+
                 else:
                     wydarzenia.append(f"- **{i}'** ❌ Niewykorzystany rzut karny przez **{team1}**!")
 
@@ -447,26 +535,33 @@ if start_btn:
         posiadanie_suma2 += (1.0 - chwilowe_pos1)
 
 
-        if gol1 == 1:
-            a += 1
-            strzaly1 += 1
-            celne1 += 1
-            if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
-                xg1 += 0.76
-                wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{team1}** ({a}:{b})")
-            else:
-                xg1 += np.random.uniform(0.18, 0.76)
-                wydarzenia.append(f"- **{i}'** ⚽ **GOOOL!** Trafienie dla **{team1}** ({a}:{b})")
-        elif gol2 == 1:
-            b += 1
-            strzaly2 += 1
-            celne2 += 1
-            if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
-                xg2 += 0.76
-                wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{team2}** ({a}:{b})")
-            else:
-                xg2 += np.random.uniform(0.18, 0.76)
-                wydarzenia.append(f"- **{i}'** ⚽ **GOOOL!** Trafienie dla **{team2}** ({a}:{b})")
+      if gol1 == 1:
+          a += 1
+          strzaly1 += 1
+          celne1 += 1
+          strzelec = wylosuj_strzelca(kadra1)
+          if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
+              xg1 += 0.76
+              strzelcy1.append(f"⚽ {strzelec} {i}' (k.)")
+              wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team1}) – {a}:{b}")
+          else:
+              xg1 += np.random.uniform(0.18, 0.76)
+              strzelcy1.append(f"⚽ {strzelec} {i}'")
+              wydarzenia.append(f"- **{i}'** ⚽ **GOOOL! {strzelec}** ({team1}) – {a}:{b}")
+      elif gol2 == 1:
+          b += 1
+          strzaly2 += 1
+          celne2 += 1
+          strzelec = wylosuj_strzelca(kadra2)
+          if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
+              xg2 += 0.76
+              strzelcy2.append(f"⚽ {strzelec} {i}' (k.)")
+              wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team2}) – {a}:{b}")
+          else:
+              xg2 += np.random.uniform(0.18, 0.76)
+              strzelcy2.append(f"⚽ {strzelec} {i}'")
+              wydarzenia.append(f"- **{i}'** ⚽ **GOOOL! {strzelec}** ({team2}) – {a}:{b}")
+
         else:
             p_karny_pudlo = [0.9996, 0.0004] if i != 90 else [0.9976, 0.0024]
             if np.random.choice([0, 1], p=p_karny_pudlo) == 1:
