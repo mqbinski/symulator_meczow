@@ -434,10 +434,13 @@ if start_btn:
         gol1 = np.random.choice([0, 1], p=[1 - min(pr1, 0.99), min(pr1, 0.99)])
         gol2 = np.random.choice([0, 1], p=[1 - min(pr2, 0.99), min(pr2, 0.99)])
 
-        # Aktualizacja statystyk minutowych (posiadanie, strzały, dynamiczne xG)
+        # Aktualizacja statystyk minutowych (dynamiczne posiadanie, strzały, dynamiczne xG)
         udzial1 = pr1 / (pr1 + pr2)
-        posiadanie_suma1 += 0.5 + (udzial1 - 0.5) * 0.45
-        posiadanie_suma2 += 0.5 - (udzial1 - 0.5) * 0.45
+        losowa_zmiana = np.random.normal(0, 0.18)
+        chwilowe_pos1 = np.clip(0.5 + (udzial1 - 0.5) * 0.55 + losowa_zmiana, 0.15, 0.85)
+        posiadanie_suma1 += chwilowe_pos1
+        posiadanie_suma2 += (1.0 - chwilowe_pos1)
+
 
         if gol1 == 1:
             a += 1
