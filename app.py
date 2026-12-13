@@ -140,12 +140,13 @@ with st.sidebar:
 
     st.divider()
     style_gry = {
-        "1. Autobus 🚌": (0.65, 0.65),
-        "2. Defensywny 🛡️": (0.85, 0.85),
-        "3. Zrównoważony ⚖️": (1.00, 1.00),
-        "4. Ofensywny ⚔️": (1.20, 1.15),
-        "5. All Out Attack 🔥": (1.45, 1.40)
+        "1. Autobus 🚌": (0.65, 0.65, 0.50),
+        "2. Defensywny 🛡️": (0.85, 0.85, 0.75),
+        "3. Zrównoważony ⚖️": (1.00, 1.00, 1.00),
+        "4. Ofensywny ⚔️": (1.20, 1.15, 1.30),
+        "5. All Out Attack 🔥": (1.45, 1.40, 1.65)
     }
+
     styl1 = st.selectbox(f"Taktyka: {team1}", list(style_gry.keys()), index=2)
     styl2 = st.selectbox(f"Taktyka: {team2}", list(style_gry.keys()), index=2)
 
@@ -224,10 +225,11 @@ if start_btn:
         prob2 *= 0.92
 
     # Zastosowanie wybranej taktyki dla obu drużyn
-    atak1, obrona1 = style_gry[styl1]
-    atak2, obrona2 = style_gry[styl2]
+    atak1, obrona1, inicjatywa1 = style_gry[styl1]
+    atak2, obrona2, inicjatywa2 = style_gry[styl2]
     prob1 = prob1 * atak1 * obrona2
     prob2 = prob2 * atak2 * obrona1
+
 
     prob1 = max(prob1, 0.0003)
     prob2 = max(prob2, 0.0003)
@@ -434,10 +436,13 @@ if start_btn:
         gol1 = np.random.choice([0, 1], p=[1 - min(pr1, 0.99), min(pr1, 0.99)])
         gol2 = np.random.choice([0, 1], p=[1 - min(pr2, 0.99), min(pr2, 0.99)])
 
-        # Aktualizacja statystyk minutowych (dynamiczne posiadanie, strzały, dynamiczne xG)
-        udzial1 = pr1 / (pr1 + pr2)
-        losowa_zmiana = np.random.normal(0, 0.18)
-        chwilowe_pos1 = np.clip(0.5 + (udzial1 - 0.5) * 0.55 + losowa_zmiana, 0.15, 0.85)
+        # Aktualizacja statystyk minutowych (posiadanie zależne od taktyki i klasy, strzały,      	dynamiczne xG)
+        sila_pos1 = (slownik[team1] + 25) * inicjatywa1 * (0.75 ** czerwona1)
+        sila_pos2 = (slownik[team2] + 25) * inicjatywa2 * (0.75 ** czerwona2)
+        udzial1 = sila_pos1 / (sila_pos1 + sila_pos2)
+
+        losowa_zmiana = np.random.normal(0, 0.14)
+        chwilowe_pos1 = np.clip(0.5 + (udzial1 - 0.5) * 0.85 + losowa_zmiana, 0.15, 0.85)
         posiadanie_suma1 += chwilowe_pos1
         posiadanie_suma2 += (1.0 - chwilowe_pos1)
 
