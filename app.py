@@ -363,9 +363,9 @@ if start_btn:
                     if np.random.choice([0, 1], p=[0.2, 0.8]) > 0:
                         b += 1
                         celne2 += 1
-                      strzelec = wylosuj_strzelca(kadra2)
-                      strzelcy2.append(f"⚽ {strzelec} {etykieta} (k.)")
-                      wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team2}) – {a}:{b}")
+                        strzelec = wylosuj_strzelca(kadra2)
+                        strzelcy2.append(f"⚽ {strzelec} {etykieta} (k.)")
+                        wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team2}) – {a}:{b}")
                     else:
                         wydarzenia.append(f"- **{etykieta}** ❌ Niewykorzystany rzut karny przez **{team2}**!")
 
