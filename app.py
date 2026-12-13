@@ -481,7 +481,7 @@ if start_btn:
                     wydarzenia.append(f"- **{i}'** ❌ Niewykorzystany rzut karny przez **{team2}**!")
 
         # Strzały bez gola – zależne od taktyki i posiadania (All Out Attack = dużo prób, Autobus rywala = niższe xG)
-        szansa_strzal1 = min((pr1 / obrona2) * inicjatywa1 * 8.5, 0.85)
+        szansa_strzal1 = min((pr1 / obrona2) * inicjatywa1 * 6.8, 0.85)
         if gol1 == 0 and np.random.rand() < szansa_strzal1:
             strzaly1 += 1
             if np.random.rand() < 0.36 * obrona2:
@@ -490,7 +490,7 @@ if start_btn:
             else:
                 xg1 += np.random.uniform(0.02, 0.12) * obrona2
 
-        szansa_strzal2 = min((pr2 / obrona1) * inicjatywa2 * 8.5, 0.85)
+        szansa_strzal2 = min((pr2 / obrona1) * inicjatywa2 * 6.8, 0.85)
         if gol2 == 0 and np.random.rand() < szansa_strzal2:
             strzaly2 += 1
             if np.random.rand() < 0.36 * obrona1:
