@@ -378,9 +378,9 @@ if start_btn:
                     if np.random.choice([0, 1], p=[0.2, 0.8]) > 0:
                         a += 1
                         celne1 += 1
-                      strzelec = wylosuj_strzelca(kadra1)
-                      strzelcy1.append(f"⚽ {strzelec} {etykieta} (k.)")
-                      wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team1}) – {a}:{b}")
+                        strzelec = wylosuj_strzelca(kadra1)
+                        strzelcy1.append(f"⚽ {strzelec} {etykieta} (k.)")
+                        wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team1}) – {a}:{b}")
 
                     else:
                         wydarzenia.append(f"- **{etykieta}** ❌ Niewykorzystany rzut karny przez **{team1}**!")
@@ -491,9 +491,9 @@ if start_btn:
                 if np.random.choice([0, 1], p=[0.26, 0.74]) > 0:
                     b += 1
                     celne2 += 1
-                  strzelec = wylosuj_strzelca(kadra2)
-                  strzelcy2.append(f"⚽ {strzelec} {i}' (k.)")
-                  wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team2}) – {a}:{b}")
+                    strzelec = wylosuj_strzelca(kadra2)
+                    strzelcy2.append(f"⚽ {strzelec} {i}' (k.)")
+                    wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team2}) – {a}:{b}")
 
                 else:
                     wydarzenia.append(f"- **{i}'** ❌ Niewykorzystany rzut karny przez **{team2}**!")
@@ -507,9 +507,9 @@ if start_btn:
                 if np.random.choice([0, 1], p=[0.26, 0.74]) > 0:
                     a += 1
                     celne1 += 1
-                  strzelec = wylosuj_strzelca(kadra1)
-                  strzelcy1.append(f"⚽ {strzelec} {i}' (k.)")
-                  wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team1}) – {a}:{b}")
+                    strzelec = wylosuj_strzelca(kadra1)
+                    strzelcy1.append(f"⚽ {strzelec} {i}' (k.)")
+                    wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{strzelec}** ({team1}) – {a}:{b}")
 
                 else:
                     wydarzenia.append(f"- **{i}'** ❌ Niewykorzystany rzut karny przez **{team1}**!")
