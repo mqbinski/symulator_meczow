@@ -393,9 +393,83 @@ if start_btn:
             dol_4 = int(np.random.choice(np.arange(0, 15), p=p_dol_4) / (abs(a - b) + 1)) + np.random.choice([0, 1, 2])
             pr1, pr2 = symuluj_doliczony_czas(120, dol_4, pr1, pr2)
 
-    # Koniec spotkania
+        # Koniec spotkania lub seria rzutów karnych
+    wynik_karnych_tekst = ""
+    if a == b and czy_dogrywka:
+        wydarzenia.append("- **120'** 🎯 *Remis po dogrywce! Rozpoczynamy konkurs rzutów karnych.*")
+        odswiez_widok("KARNE", "🎯 Konkurs rzutów karnych!")
+        if opoznienie > 0:
+            time.sleep(opoznienie * 3)
+
+        k1, k2 = 0, 0
+        # Szansa na trafienie karnego (bazowo 76% + lekka korekta za siłę drużyny)
+        szansa_k1 = min(max(0.76 + (slownik[team1] - 50) / 1500, 0.65), 0.85)
+        szansa_k2 = min(max(0.76 + (slownik[team2] - 50) / 1500, 0.65), 0.85)
+
+        # Pierwsze 5 kolejek
+        for kolejka in range(1, 6):
+            # Strzał drużyny 1
+            if np.random.rand() < szansa_k1:
+                k1 += 1
+                wydarzenia.append(f"- **Karne ({kolejka}. seria)** ✅ **{team1}** trafia! (karne: **{k1}:{k2}**)")
+            else:
+                wydarzenia.append(f"- **Karne ({kolejka}. seria)** ❌ **{team1}** pudłuje! (karne: **{k1}:{k2}**)")
+            odswiez_widok(f"KARNE ({k1}:{k2})", f"Seria rzutów karnych – {kolejka}. kolejka")
+            if opoznienie > 0:
+                time.sleep(opoznienie * 4)
+
+            # Sprawdzenie, czy wynik jest już matematycznie rozstrzygnięty przed strzałem team2
+            pozostale_k1 = 5 - kolejka
+            pozostale_k2 = 5 - kolejka + 1
+            if k1 - k2 > pozostale_k2 or k2 - k1 > pozostale_k1:
+                break
+
+            # Strzał drużyny 2
+            if np.random.rand() < szansa_k2:
+                k2 += 1
+                wydarzenia.append(f"- **Karne ({kolejka}. seria)** ✅ **{team2}** trafia! (karne: **{k1}:{k2}**)")
+            else:
+                wydarzenia.append(f"- **Karne ({kolejka}. seria)** ❌ **{team2}** pudłuje! (karne: **{k1}:{k2}**)")
+            odswiez_widok(f"KARNE ({k1}:{k2})", f"Seria rzutów karnych – {kolejka}. kolejka")
+            if opoznienie > 0:
+                time.sleep(opoznienie * 4)
+
+            # Sprawdzenie, czy wynik jest już matematycznie rozstrzygnięty po całej kolejce
+            pozostale = 5 - kolejka
+            if abs(k1 - k2) > pozostale:
+                break
+
+        # Nagła śmierć (jeśli po 5 kolejkach jest remis)
+        kolejka = 6
+        while k1 == k2:
+            gol_k1 = np.random.rand() < szansa_k1
+            if gol_k1:
+                k1 += 1
+                wydarzenia.append(f"- **Karne ({kolejka}. seria – nagła śmierć)** ✅ **{team1}** trafia! (karne: **{k1}:{k2}**)")
+            else:
+                wydarzenia.append(f"- **Karne ({kolejka}. seria – nagła śmierć)** ❌ **{team1}** pudłuje! (karne: **{k1}:{k2}**)")
+            odswiez_widok(f"KARNE ({k1}:{k2})", f"Nagła śmierć – {kolejka}. kolejka")
+            if opoznienie > 0:
+                time.sleep(opoznienie * 4)
+
+            gol_k2 = np.random.rand() < szansa_k2
+            if gol_k2:
+                k2 += 1
+                wydarzenia.append(f"- **Karne ({kolejka}. seria – nagła śmierć)** ✅ **{team2}** trafia! (karne: **{k1}:{k2}**)")
+            else:
+                wydarzenia.append(f"- **Karne ({kolejka}. seria – nagła śmierć)** ❌ **{team2}** pudłuje! (karne: **{k1}:{k2}**)")
+            odswiez_widok(f"KARNE ({k1}:{k2})", f"Nagła śmierć – {kolejka}. kolejka")
+            if opoznienie > 0:
+                time.sleep(opoznienie * 4)
+
+            kolejka += 1
+
+        zwyciezca_karnych = team1 if k1 > k2 else team2
+        wynik_karnych_tekst = f" (k. {k1}:{k2} dla {zwyciezca_karnych})"
+        wydarzenia.append(f"- **KONIEC** 🏆 **{zwyciezca_karnych}** wygrywa serię rzutów karnych **{k1}:{k2}**!")
+
     odswiez_widok("KONIEC", "🏁 Mecz zakończony!")
-    status_placeholder.success(f"🏁 Koniec meczu! Wynik końcowy: **{team1} {a} : {b} {team2}**")
+    status_placeholder.success(f"🏁 Koniec meczu! Wynik końcowy: **{team1} {a} : {b} {team2}{wynik_karnych_tekst}**")
 
     if not wydarzenia:
         wydarzenia_placeholder.write("Brak kluczowych wydarzeń (bramek i kartek) w tym spotkaniu.")
@@ -406,5 +480,6 @@ if start_btn:
         col_s1.metric(f"{team1} – szansa na gola/min (koniec)", f"{pr1:.2%}")
         col_s2.metric(f"{team2} – szansa na gola/min (start)", f"{prob2:.2%}")
         col_s2.metric(f"{team2} – szansa na gola/min (koniec)", f"{pr2:.2%}")
+
 
 
