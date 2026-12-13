@@ -166,6 +166,7 @@ with st.sidebar:
     start_btn = st.button("▶️ Rozpocznij mecz", type="primary", use_container_width=True)
 
 # Logika symulacji po kliknięciu przycisku
+# Logika symulacji po kliknięciu przycisku
 if start_btn:
     if team1 == team2:
         st.warning("Wybrałeś dwie identyczne drużyny!")
@@ -225,13 +226,13 @@ if start_btn:
     # Zastosowanie wybranej taktyki dla obu drużyn
     atak1, obrona1 = style_gry[styl1]
     atak2, obrona2 = style_gry[styl2]
-
     prob1 = prob1 * atak1 * obrona2
     prob2 = prob2 * atak2 * obrona1
 
     prob1 = max(prob1, 0.0003)
     prob2 = max(prob2, 0.0003)
 
+    # Zmienne meczowe i statystyki
     a, b = 0, 0
     czerwona1, czerwona2 = 0, 0
     wydarzenia = []
@@ -239,7 +240,6 @@ if start_btn:
     strzaly1, strzaly2 = 0, 0
     celne1, celne2 = 0, 0
     posiadanie_suma1, posiadanie_suma2 = 0.0, 0.0
-
 
     tablica_placeholder = st.empty()
     status_placeholder = st.empty()
@@ -261,7 +261,7 @@ if start_btn:
             wydarzenia_placeholder.markdown("\n".join(wydarzenia[::-1]))
 
     def symuluj_doliczony_czas(bazowa_minuta, liczba_minut, pr1, pr2):
-        global a, b, czerwona1, czerwona2
+        global a, b, czerwona1, czerwona2, xg1, xg2, strzaly1, strzaly2, celne1, celne2
         for j in range(1, liczba_minut + 1):
             etykieta = f"{bazowa_minuta}+{j}'"
             czerw1, czerw2 = 0, 0
@@ -287,8 +287,11 @@ if start_btn:
                 czerwona1 += 1
                 wydarzenia.append(f"- **{etykieta}** 🟥 Czerwona kartka dla **{team1}**!")
                 if np.random.choice([0, 1], p=[0.8, 0.2]) > 0:
+                    strzaly2 += 1
+                    xg2 += 0.76
                     if np.random.choice([0, 1], p=[0.2, 0.8]) > 0:
                         b += 1
+                        celne2 += 1
                         wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** Strzela **{team2}** ({a}:{b})")
                     else:
                         wydarzenia.append(f"- **{etykieta}** ❌ Niewykorzystany rzut karny przez **{team2}**!")
@@ -297,8 +300,11 @@ if start_btn:
                 czerwona2 += 1
                 wydarzenia.append(f"- **{etykieta}** 🟥 Czerwona kartka dla **{team2}**!")
                 if np.random.choice([0, 1], p=[0.8, 0.2]) > 0:
+                    strzaly1 += 1
+                    xg1 += 0.76
                     if np.random.choice([0, 1], p=[0.2, 0.8]) > 0:
                         a += 1
+                        celne1 += 1
                         wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** Strzela **{team1}** ({a}:{b})")
                     else:
                         wydarzenia.append(f"- **{etykieta}** ❌ Niewykorzystany rzut karny przez **{team1}**!")
@@ -315,22 +321,30 @@ if start_btn:
 
             if gol1 == 1:
                 a += 1
+                strzaly1 += 1
+                celne1 += 1
                 if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
+                    xg1 += 0.76
                     wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{team1}** ({a}:{b})")
                 else:
+                    xg1 += np.random.uniform(0.18, 0.76)
                     wydarzenia.append(f"- **{etykieta}** ⚽ **GOOOL!** Trafienie dla **{team1}** ({a}:{b})")
             if gol2 == 1:
                 b += 1
+                strzaly2 += 1
+                celne2 += 1
                 if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
+                    xg2 += 0.76
                     wydarzenia.append(f"- **{etykieta}** ⚽ **GOL z rzutu karnego!** **{team2}** ({a}:{b})")
                 else:
+                    xg2 += np.random.uniform(0.18, 0.76)
                     wydarzenia.append(f"- **{etykieta}** ⚽ **GOOOL!** Trafienie dla **{team2}** ({a}:{b})")
 
             odswiez_widok(etykieta, f"Doliczony czas gry (+{liczba_minut} min)")
             if opoznienie > 0:
                 time.sleep(opoznienie)
         return pr1, pr2
-    # Pętla główna meczu (minuty 1-120)
+       # Pętla główna meczu (minuty 1-120)
     for i in range(1, 121):
         czerw1, czerw2 = 0, 0
 
@@ -388,8 +402,11 @@ if start_btn:
             czerwona1 += 1
             wydarzenia.append(f"- **{i}'** 🟥 Czerwona kartka dla **{team1}**!")
             if np.random.choice([0, 1], p=[0.72, 0.28]) > 0:
+                strzaly2 += 1
+                xg2 += 0.76
                 if np.random.choice([0, 1], p=[0.26, 0.74]) > 0:
                     b += 1
+                    celne2 += 1
                     wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** Strzela **{team2}** ({a}:{b})")
                 else:
                     wydarzenia.append(f"- **{i}'** ❌ Niewykorzystany rzut karny przez **{team2}**!")
@@ -398,8 +415,11 @@ if start_btn:
             czerwona2 += 1
             wydarzenia.append(f"- **{i}'** 🟥 Czerwona kartka dla **{team2}**!")
             if np.random.choice([0, 1], p=[0.72, 0.28]) > 0:
+                strzaly1 += 1
+                xg1 += 0.76
                 if np.random.choice([0, 1], p=[0.26, 0.74]) > 0:
                     a += 1
+                    celne1 += 1
                     wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** Strzela **{team1}** ({a}:{b})")
                 else:
                     wydarzenia.append(f"- **{i}'** ❌ Niewykorzystany rzut karny przez **{team1}**!")
@@ -414,53 +434,61 @@ if start_btn:
         gol1 = np.random.choice([0, 1], p=[1 - min(pr1, 0.99), min(pr1, 0.99)])
         gol2 = np.random.choice([0, 1], p=[1 - min(pr2, 0.99), min(pr2, 0.99)])
 
+        # Aktualizacja statystyk minutowych (posiadanie, strzały, dynamiczne xG)
+        udzial1 = pr1 / (pr1 + pr2)
+        posiadanie_suma1 += 0.5 + (udzial1 - 0.5) * 0.45
+        posiadanie_suma2 += 0.5 - (udzial1 - 0.5) * 0.45
+
         if gol1 == 1:
             a += 1
+            strzaly1 += 1
+            celne1 += 1
             if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
+                xg1 += 0.76
                 wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{team1}** ({a}:{b})")
             else:
+                xg1 += np.random.uniform(0.18, 0.76)
                 wydarzenia.append(f"- **{i}'** ⚽ **GOOOL!** Trafienie dla **{team1}** ({a}:{b})")
         elif gol2 == 1:
             b += 1
+            strzaly2 += 1
+            celne2 += 1
             if np.random.choice([0, 1], p=[0.92, 0.08]) == 1:
+                xg2 += 0.76
                 wydarzenia.append(f"- **{i}'** ⚽ **GOL z rzutu karnego!** **{team2}** ({a}:{b})")
             else:
+                xg2 += np.random.uniform(0.18, 0.76)
                 wydarzenia.append(f"- **{i}'** ⚽ **GOOOL!** Trafienie dla **{team2}** ({a}:{b})")
         else:
             p_karny_pudlo = [0.9996, 0.0004] if i != 90 else [0.9976, 0.0024]
             if np.random.choice([0, 1], p=p_karny_pudlo) == 1:
                 skrrt_k = np.array([pr2 / (pr1 + pr2), pr1 / (pr1 + pr2)])
                 if np.random.choice([0, 1], p=skrrt_k / np.sum(skrrt_k)) == 1:
+                    strzaly1 += 1
+                    xg1 += 0.76
                     wydarzenia.append(f"- **{i}'** ❌ Niewykorzystany rzut karny przez **{team1}**!")
                 else:
+                    strzaly2 += 1
+                    xg2 += 0.76
                     wydarzenia.append(f"- **{i}'** ❌ Niewykorzystany rzut karny przez **{team2}**!")
-        
 
-        # Aktualizacja statystyk minutowych (xG, posiadanie, strzały)
-        xg1 += pr1
-        xg2 += pr2
-        udzial1 = pr1 / (pr1 + pr2)
-        posiadanie_suma1 += 0.5 + (udzial1 - 0.5) * 0.45
-        posiadanie_suma2 += 0.5 - (udzial1 - 0.5) * 0.45
-
-        if gol1 == 1:
-            strzaly1 += 1
-            celne1 += 1
-        elif np.random.rand() < min(pr1 * 8.5, 0.85):
+        if gol1 == 0 and np.random.rand() < min(pr1 * 8.5, 0.85):
             strzaly1 += 1
             if np.random.rand() < 0.36:
                 celne1 += 1
+                xg1 += np.random.uniform(0.08, 0.32)
+            else:
+                xg1 += np.random.uniform(0.02, 0.12)
 
-        if gol2 == 1:
-            strzaly2 += 1
-            celne2 += 1
-        elif np.random.rand() < min(pr2 * 8.5, 0.85):
+        if gol2 == 0 and np.random.rand() < min(pr2 * 8.5, 0.85):
             strzaly2 += 1
             if np.random.rand() < 0.36:
                 celne2 += 1
+                xg2 += np.random.uniform(0.08, 0.32)
+            else:
+                xg2 += np.random.uniform(0.02, 0.12)
 
         odswiez_widok(f"{i}'")
-
         if opoznienie > 0:
             time.sleep(opoznienie)
 
@@ -490,7 +518,7 @@ if start_btn:
             dol_4 = int(np.random.choice(np.arange(0, 15), p=p_dol_4) / (abs(a - b) + 1)) + np.random.choice([0, 1, 2])
             pr1, pr2 = symuluj_doliczony_czas(120, dol_4, pr1, pr2)
 
-        # Koniec spotkania lub seria rzutów karnych
+    # Koniec spotkania lub seria rzutów karnych
     wynik_karnych_tekst = ""
     if a == b and czy_dogrywka:
         wydarzenia.append("- **120'** 🎯 *Remis po dogrywce! Rozpoczynamy konkurs rzutów karnych.*")
@@ -499,13 +527,10 @@ if start_btn:
             time.sleep(opoznienie * 3)
 
         k1, k2 = 0, 0
-        # Szansa na trafienie karnego (bazowo 76% + lekka korekta za siłę drużyny)
         szansa_k1 = min(max(0.76 + (slownik[team1] - 50) / 1500, 0.65), 0.85)
         szansa_k2 = min(max(0.76 + (slownik[team2] - 50) / 1500, 0.65), 0.85)
 
-        # Pierwsze 5 kolejek
         for kolejka in range(1, 6):
-            # Strzał drużyny 1
             if np.random.rand() < szansa_k1:
                 k1 += 1
                 wydarzenia.append(f"- **Karne ({kolejka}. seria)** ✅ **{team1}** trafia! (karne: **{k1}:{k2}**)")
@@ -515,13 +540,9 @@ if start_btn:
             if opoznienie > 0:
                 time.sleep(opoznienie * 4)
 
-            # Sprawdzenie, czy wynik jest już matematycznie rozstrzygnięty przed strzałem team2
-            pozostale_k1 = 5 - kolejka
-            pozostale_k2 = 5 - kolejka + 1
-            if k1 - k2 > pozostale_k2 or k2 - k1 > pozostale_k1:
+            if k1 - k2 > (5 - kolejka + 1) or k2 - k1 > (5 - kolejka):
                 break
 
-            # Strzał drużyny 2
             if np.random.rand() < szansa_k2:
                 k2 += 1
                 wydarzenia.append(f"- **Karne ({kolejka}. seria)** ✅ **{team2}** trafia! (karne: **{k1}:{k2}**)")
@@ -531,13 +552,11 @@ if start_btn:
             if opoznienie > 0:
                 time.sleep(opoznienie * 4)
 
-            # Sprawdzenie, czy wynik jest już matematycznie rozstrzygnięty po całej kolejce
-            pozostale = 5 - kolejka
-            if abs(k1 - k2) > pozostale:
+            if abs(k1 - k2) > (5 - kolejka):
                 break
 
-        # Nagła śmierć (jeśli po 5 kolejkach jest remis)
         kolejka = 6
+
         while k1 == k2:
             gol_k1 = np.random.rand() < szansa_k1
             if gol_k1:
