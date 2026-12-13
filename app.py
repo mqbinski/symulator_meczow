@@ -602,24 +602,37 @@ if start_btn:
     if not wydarzenia:
         wydarzenia_placeholder.write("Brak kluczowych wydarzeń (bramek i kartek) w tym spotkaniu.")
 
-    # Obliczenie końcowego posiadania piłki
+    # Tabela statystyk pomeczowych z wizualnymi paskami postępu
     pos1 = int(round((posiadanie_suma1 / (posiadanie_suma1 + posiadanie_suma2)) * 100))
     pos2 = 100 - pos1
 
     st.subheader("📊 Statystyki meczu")
     stat_dane = [
-        ("Oczekiwane gole (xG)", f"{xg1:.2f}", f"{xg2:.2f}"),
-        ("Posiadanie piłki", f"{pos1}%", f"{pos2}%"),
-        ("Strzały ogółem", str(strzaly1), str(strzaly2)),
-        ("Strzały celne", str(celne1), str(celne2)),
-        ("Czerwone kartki", str(czerwona1), str(czerwona2)),
+        ("Oczekiwane gole (xG)", f"{xg1:.2f}", f"{xg2:.2f}", xg1, xg2),
+        ("Posiadanie piłki", f"{pos1}%", f"{pos2}%", float(pos1), float(pos2)),
+        ("Strzały ogółem", str(strzaly1), str(strzaly2), float(strzaly1), float(strzaly2)),
+        ("Strzały celne", str(celne1), str(celne2), float(celne1), float(celne2)),
+        ("Czerwone kartki", str(czerwona1), str(czerwona2), float(czerwona1), float(czerwona2)),
     ]
 
-    for nazwa_stat, wart1, wart2 in stat_dane:
+    for nazwa_stat, tekst1, tekst2, num1, num2 in stat_dane:
+        suma = num1 + num2
+        proc1 = (num1 / suma * 100) if suma > 0 else 50.0
+        proc2 = 100.0 - proc1
+
         c1, c2, c3 = st.columns([1, 2, 1])
-        c1.markdown(f"<p style='text-align: center; font-weight: bold;'>{wart1}</p>", unsafe_allow_html=True)
-        c2.markdown(f"<p style='text-align: center; color: gray;'>{nazwa_stat}</p>", unsafe_allow_html=True)
-        c3.markdown(f"<p style='text-align: center; font-weight: bold;'>{wart2}</p>", unsafe_allow_html=True)
+        c1.markdown(f"<p style='text-align: center; font-weight: bold; margin-bottom: 2px;'>{tekst1}</p>", unsafe_allow_html=True)
+        c2.markdown(f"<p style='text-align: center; color: gray; margin-bottom: 2px;'>{nazwa_stat}</p>", unsafe_allow_html=True)
+        c3.markdown(f"<p style='text-align: center; font-weight: bold; margin-bottom: 2px;'>{tekst2}</p>", unsafe_allow_html=True)
+
+        pasek_html = f"""
+        <div style="display: flex; width: 100%; height: 8px; background-color: #e0e0e0; border-radius: 4px; overflow: hidden; margin-bottom: 14px;">
+            <div style="width: {proc1:.1f}%; background-color: #1f77b4; border-right: 2px solid white;"></div>
+            <div style="width: {proc2:.1f}%; background-color: #ff4b4b;"></div>
+        </div>
+        """
+        st.markdown(pasek_html, unsafe_allow_html=True)
+
 
 
 
