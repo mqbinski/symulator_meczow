@@ -242,8 +242,6 @@ if start_btn:
     strzaly1, strzaly2 = 0, 0
     celne1, celne2 = 0, 0
     posiadanie_suma1, posiadanie_suma2 = 0.0, 0.0
-    historia_meczu = []
-
 
     tablica_placeholder = st.empty()
     status_placeholder = st.empty()
@@ -502,14 +500,7 @@ if start_btn:
                 xg2 += np.random.uniform(0.02, 0.12) * obrona1
 
 
-        historia_meczu.append({
-            "Minuta": i,
-            team1: round(pr1 * 100, 2),
-            team2: round(pr2 * 100, 2)
-        })
-
         odswiez_widok(f"{i}'")
-
         if opoznienie > 0:
             time.sleep(opoznienie)
 
@@ -643,12 +634,6 @@ if start_btn:
         st.markdown(pasek_html, unsafe_allow_html=True)
 
 
-    # Wykres przebiegu meczu (Momentum)
-    if historia_meczu:
-        import pandas as pd
-        st.subheader("📈 Przebieg meczu (szansa na gola w %)")
-        df_wykres = pd.DataFrame(historia_meczu).set_index("Minuta")
-        st.line_chart(df_wykres, color=["#1f77b4", "#ff4b4b"])
 
 
     with st.expander("📊 Zaawansowane statystyki modelu"):
