@@ -108,34 +108,50 @@ LIGI_I_DRUZYNY = {
 }
 
 
+# Automatyczne połączenie wszystkich lig w jeden słownik (żeby reszta kodu działała bez zmian)
+SLOWNIK_DRUZYN = {}
+for druzyny_w_lidze in LIGI_I_DRUZYNY.values():
+    SLOWNIK_DRUZYN.update(druzyny_w_lidze)
+
 # Nagłówek strony
 st.title("⚽ Symulator Meczu Piłkarskiego")
-st.markdown("Wybierz drużyny w panelu po lewej stronie, ustaw warunki i kliknij **Rozpocznij mecz**.")
+st.markdown("Wybierz ligę oraz drużyny w panelu po lewej stronie, ustaw taktykę i kliknij **Rozpocznij mecz**.")
 
 # Panel boczny
 with st.sidebar:
     st.header("⚙️ Ustawienia meczu")
-    lista_druzyn = sorted(list(SLOWNIK_DRUZYN.keys()))
+    lista_lig = list(LIGI_I_DRUZYNY.keys())
 
-    team1 = st.selectbox("Drużyna gospodarzy", lista_druzyn, index=lista_druzyn.index("FRA"))
-    team2 = st.selectbox("Drużyna gości", lista_druzyn, index=lista_druzyn.index("ENG"))
+    # Wybór gospodarza
+    st.subheader("🏠 Gospodarze")
+    liga1 = st.selectbox("Liga / kategoria (gospodarze)", lista_lig, index=0)
+    dostepne1 = sorted(list(LIGI_I_DRUZYNY[liga1].keys()))
+    domyslny1 = dostepne1.index("Francja") if "Francja" in dostepne1 else 0
+    team1 = st.selectbox("Drużyna gospodarzy", dostepne1, index=domyslny1)
+
+    # Wybór gościa
+    st.subheader("✈️ Goście")
+    liga2 = st.selectbox("Liga / kategoria (goście)", lista_lig, index=0)
+    dostepne2 = sorted(list(LIGI_I_DRUZYNY[liga2].keys()))
+    domyslny2 = dostepne2.index("Anglia") if "Anglia" in dostepne2 else 0
+    team2 = st.selectbox("Drużyna gości", dostepne2, index=domyslny2)
 
     st.caption(f"Siła drużyn: **{team1}** ({SLOWNIK_DRUZYN[team1]}) vs **{team2}** ({SLOWNIK_DRUZYN[team2]})")
 
-
+    st.divider()
     style_gry = {
         "1. Autobus 🚌": (0.65, 0.65),
         "2. Defensywny 🛡️": (0.85, 0.85),
         "3. Zrównoważony ⚖️": (1.00, 1.00),
-        "4. Ofensywny ⚔️": (1.20, 1.20),
-        "5. All Out Attack 🔥": (1.45, 1.45)
+        "4. Ofensywny ⚔️": (1.20, 1.15),
+        "5. All Out Attack 🔥": (1.45, 1.40)
     }
     styl1 = st.selectbox(f"Taktyka: {team1}", list(style_gry.keys()), index=2)
     styl2 = st.selectbox(f"Taktyka: {team2}", list(style_gry.keys()), index=2)
 
-
+    st.divider()
     czy_gospodarz = st.checkbox("Przewaga własnego stadionu (kibice gospodarzy)", value=True)
-    czy_dogrywka = st.checkbox("Dogrywka w przypadku remisu po 90 min.", value=False)
+    czy_dogrywka = st.checkbox("Dogrywka i karne w przypadku remisu", value=False)
 
     tempo_opcje = {
         "Natychmiastowa": 0.0,
@@ -148,6 +164,7 @@ with st.sidebar:
     opoznienie = tempo_opcje[wybrane_tempo]
 
     start_btn = st.button("▶️ Rozpocznij mecz", type="primary", use_container_width=True)
+
 # Logika symulacji po kliknięciu przycisku
 if start_btn:
     if team1 == team2:
