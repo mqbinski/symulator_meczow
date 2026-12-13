@@ -72,6 +72,18 @@ with st.sidebar:
 
     st.caption(f"Siła drużyn: **{team1}** ({SLOWNIK_DRUZYN[team1]}) vs **{team2}** ({SLOWNIK_DRUZYN[team2]})")
 
+
+    style_gry = {
+        "1. Autobus 🚌": (0.65, 0.65),
+        "2. Defensywny 🛡️": (0.85, 0.85),
+        "3. Zrównoważony ⚖️": (1.00, 1.00),
+        "4. Ofensywny ⚔️": (1.20, 1.20),
+        "5. All Out Attack 🔥": (1.45, 1.45)
+    }
+    styl1 = st.selectbox(f"Taktyka: {team1}", list(style_gry.keys()), index=2)
+    styl2 = st.selectbox(f"Taktyka: {team2}", list(style_gry.keys()), index=2)
+
+
     czy_gospodarz = st.checkbox("Przewaga własnego stadionu (kibice gospodarzy)", value=True)
     czy_dogrywka = st.checkbox("Dogrywka w przypadku remisu po 90 min.", value=False)
 
@@ -142,6 +154,13 @@ if start_btn:
     if czy_gospodarz:
         prob1 *= 1.08
         prob2 *= 0.92
+
+    # Zastosowanie wybranej taktyki dla obu drużyn
+    atak1, obrona1 = style_gry[styl1]
+    atak2, obrona2 = style_gry[styl2]
+
+    prob1 = prob1 * atak1 * obrona2
+    prob2 = prob2 * atak2 * obrona1
 
     prob1 = max(prob1, 0.0003)
     prob2 = max(prob2, 0.0003)
