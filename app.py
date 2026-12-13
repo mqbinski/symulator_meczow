@@ -5,58 +5,108 @@ import time
 # Konfiguracja strony
 st.set_page_config(page_title="Symulator Meczu Piłkarskiego", page_icon="⚽", layout="centered")
 
-# Słownik siły gry drużyn (od 0 do 100)
-SLOWNIK_DRUZYN = dict(
-    # Europa
-    SPA=82.0, FRA=85.9, GER=75.5, POR=73.7, HOL=75.6, ENG=82.5, BELG=75.7, ITA=66.5,
-    AUST=63.6, CHO=67.4, SWI=65.1, DEN=57.4, UKR=54.0, TUR=59.0, CZE=48.6, POL=52.8,
-    HUN=52.5, SZK=52.3, NOR=76.9, SER=52.7, RUS=51.4, WAL=49.7, SWE=54.9, SLOA=49.4,
-    SLOE=50.1, IRL=46.9, ALB=46.5, RUM=48.8, FIN=44.4, IRLN=45.4, BIH=53.7, ISL=44.5,
-    MAC=46.3, CZA=44.6, KOSO=47.2, GRU=46.1, GRE=41.7, BUL=39.8, ARM=35.9, KAZ=35.0,
-    BIA=25.7, AZE=30.3, EST=26.6, LIT=25.5, ŁOT=24.1, CYP=25.9, MOŁ=25.4, LUX=17.6,
-    MAL=16.6, FAR=19.0, LIE=5.9, AND=4.1, GIB=2.2, SNM=0.0,
-    # Ameryka Południowa
-    ARG=80.8, BRA=76.6, URU=58.3, COL=66.8, CHIL=52.3, ECU=55.4, WEN=51.0, PER=49.0,
-    PAR=52.4, BOL=44.0,
-    # Ameryka Północna
-    CAN=62.6, USA=66.3, MEX=64.6, KOST=48.0, PAN=45.3, GWAT=44.3, HON=43.4, SALV=42.7,
-    JAM=40.6,
-    # Afryka
-    MAR=74.0, NIG=49.5, SEN=72.0, TUN=47.0, ALG=48.9, KAM=45.4, DRK=44.3, GHA=47.0,
-    EGI=47.7, WKS=46.4, RPA=44.3, WYSPZP=39.3,
-    # Azja
-    JPN=57.0, IRN=53.3, ARB=46.3, KRPD=51.0, IZR=46.7, IRK=47.0, AUSL=50.0, NZL=44.7,
-    UZB=45.2, JORD=45.1, QAT=41.0, KRPŁN=41.0,
-    # Liga angielska
-    MCI=91.3, LIV=92.5, CHE=85.8, ARS=95.4, TOT=81.7, MUN=75.5, WHU=64.6, CP=77.4,
-    WOL=60.9, LEE=62.1, NOT=66.0, LEI=55.8, EVE=70.0, BOU=76.7, SOU=57.9, AVL=74.0,
-    FUL=70.8, BRE=67.1, BRI=70.7, NEW=80.8, IPS=58.6, BUR=60.7, LUT=56.6, MID=56.1,
-    WBA=55.3, NORW=55.0, HUL=54.3, SHU=54.1, SWA=53.3, STO=52.4, WAT=52.1, SUN=64.1,
-    # Liga polska
-    LEG=59.4, LPO=59.7, RAK=59.3, JAG=60.0, POG=57.1, ŚLĄ=54.7, GÓR=55.4, PIA=54.7,
-    CRA=54.2, LUB=54.8,
-    # Liga niemiecka
-    BAY=89.7, DOR=82.0, BAYL=93.3, RBL=81.6, STU=82.9, EIN=70.1, HOF=69.3, MAI=68.9,
-    FRE=68.1, WER=66.7, WOLF=63.7, GLAD=63.2, UNIO=62.4, AUG=61.3, KOLN=59.6, HAM=57.6,
-    HER=54.5, SCH=53.7,
-    # Liga francuska
-    PSG=92.0, NIC=72.5, MON=79.5, LIL=77.2, LEN=75.0, MARS=73.7, LYO=72.2, BRES=71.9,
-    REN=71.6, TOU=65.5, GEN=63.4, REI=62.9,
-    # Liga portugalska
-    BEN=79.3, SPO=83.8, PORT=80.6, BRAG=67.3,
-    # Liga hiszpańska
-    REA=95.6, BAR=88.8, VIL=76.8, SEV=68.7, ATLM=82.3, GIR=81.0, REAS=80.3, ATLB=78.9,
-    BETI=71.3, VIGO=66.5, VAL=65.7, GET=62.5, ESP=56.4, GRA=55.9,
-    # Liga włoska
-    JUV=83.3, ACM=82.1, INT=94.2, NAP=77.9, ATA=84.7, ROM=81.2, FIO=75.7, BOLO=81.6,
-    LAZ=80.2, TOR=74.0, MONZ=65.3, UDI=63.0,
-    # Pozostałe ligi
-    ROY=72.2, GENT=64.1, ANDE=67.9, BRU=78.3, USG=73.4, GENK=59.9, FEY=76.3, ALK=58.7,
-    PSV=80.1, TWE=61.0, AJA=59.0, BAS=66.6, PANA=58.0, OLYPIR=67.1, FEN=74.6, GAL=74.3,
-    BES=55.2, ALHI=72.9, ALN=62.8, SLA=69.5, SPAR=68.3, VIK=58.9, RBSAL=68.5, GRAZ=66.1,
-    ZAG=67.5, BODO=66.9, MOL=58.1, MALM=58.1, APO=58.0, KOP=66.3, MACC=65.9, CEL=65.1,
-    RAN=62.7, MIAMI=57.9, BASE=53.6
-)
+# Baza drużyn pogrupowana na ligi i kontynenty: "Liga": {"Pełna nazwa": siła}
+LIGI_I_DRUZYNY = {
+    "🌍 Reprezentacje – Europa": {
+        "Hiszpania": 82.0, "Francja": 85.9, "Niemcy": 75.5, "Portugalia": 73.7,
+        "Holandia": 75.6, "Anglia": 82.5, "Belgia": 75.7, "Włochy": 66.5,
+        "Austria": 63.6, "Chorwacja": 67.4, "Szwajcaria": 65.1, "Dania": 57.4,
+        "Ukraina": 54.0, "Turcja": 59.0, "Czechy": 49.6, "Polska": 51.1,
+        "Węgry": 52.5, "Szkocja": 52.3, "Norwegia": 76.9, "Serbia": 52.7,
+        "Rosja": 51.4, "Walia": 49.7, "Szwecja": 54.9, "Słowacja": 49.4,
+        "Słowenia": 50.1, "Irlandia": 46.9, "Albania": 46.5, "Rumunia": 48.8,
+        "Finlandia": 44.4, "Irlandia Północna": 45.4, "Bośnia i Hercegowina": 53.7,
+        "Islandia": 44.5, "Macedonia Północna": 46.3, "Czarnogóra": 44.6,
+        "Kosowo": 47.2, "Gruzja": 46.1, "Grecja": 41.7, "Bułgaria": 39.8,
+        "Armenia": 35.9, "Kazachstan": 35.0, "Białoruś": 25.7, "Azerbejdżan": 30.3,
+        "Estonia": 26.6, "Litwa": 25.5, "Łotwa": 24.1, "Cypr": 25.9,
+        "Mołdawia": 25.4, "Luksemburg": 17.6, "Malta": 16.6, "Wyspy Owcze": 19.0,
+        "Liechtenstein": 5.9, "Andora": 4.1, "Gibraltar": 2.2, "San Marino": 0.0
+    },
+    "🌎 Reprezentacje – Ameryka Płd. i Płn.": {
+        "Argentyna": 80.8, "Brazylia": 76.6, "Urugwaj": 58.3, "Kolumbia": 66.8,
+        "Chile": 52.3, "Ekwador": 55.4, "Wenezuela": 51.0, "Peru": 49.0,
+        "Paragwaj": 52.4, "Boliwia": 44.0, "Kanada": 62.6, "USA": 66.3,
+        "Meksyk": 64.6, "Kostaryka": 48.0, "Panama": 45.3, "Gwatemala": 44.3,
+        "Honduras": 43.4, "Salwador": 42.7, "Jamajka": 40.6
+    },
+    "🌏 Reprezentacje – Afryka, Azja i Oceania": {
+        "Maroko": 74.0, "Nigeria": 49.5, "Senegal": 72.0, "Tunezja": 47.0,
+        "Algieria": 48.9, "Kamerun": 45.4, "DR Konga": 44.3, "Ghana": 47.0,
+        "Egipt": 47.7, "Wybrzeże Kości Słoniowej": 46.4, "RPA": 44.3,
+        "Wyspy Zielonego Przylądka": 39.3, "Japonia": 57.0, "Iran": 53.3,
+        "Arabia Saudyjska": 46.3, "Korea Południowa": 51.0, "Izrael": 46.7,
+        "Irak": 47.0, "Australia": 50.0, "Nowa Zelandia": 44.7,
+        "Uzbekistan": 45.2, "Jordania": 45.1, "Katar": 41.0, "Korea Północna": 41.0
+    },
+    "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglia (Premier League / Championship)": {
+        "Manchester City": 91.3, "Liverpool": 92.5, "Chelsea": 85.8, "Arsenal": 95.4,
+        "Tottenham Hotspur": 81.7, "Manchester United": 75.5, "West Ham United": 64.6,
+        "Crystal Palace": 77.4, "Wolverhampton": 60.9, "Leeds United": 62.1,
+        "Nottingham Forest": 66.0, "Leicester City": 55.8, "Everton": 70.0,
+        "Bournemouth": 76.7, "Southampton": 57.9, "Aston Villa": 74.0,
+        "Fulham": 70.8, "Brentford": 67.1, "Brighton": 70.7, "Newcastle United": 80.8,
+        "Ipswich Town": 58.6, "Burnley": 60.7, "Luton Town": 56.6,
+        "Middlesbrough": 56.1, "West Bromwich Albion": 55.3, "Norwich City": 55.0,
+        "Hull City": 54.3, "Sheffield United": 54.1, "Swansea City": 53.3,
+        "Stoke City": 52.4, "Watford": 52.1, "Sunderland": 64.1
+    },
+    "🇵🇱 Polska (PKO BP Ekstraklasa)": {
+        "Legia Warszawa": 58.6, "Lech Poznań": 59.7, "Raków Częstochowa": 56.3,
+        "Jagiellonia Białystok": 59.3, "Pogoń Szczecin": 57.1, "Śląsk Wrocław": 54.7,
+        "Górnik Zabrze": 58.5, "Piast Gliwice": 54.7, "Cracovia": 54.2,
+        "Zagłębie Lubin": 54.8
+    },
+    "🇩🇪 Niemcy (Bundesliga / 2. Bundesliga)": {
+        "Bayern Monachium": 89.7, "Borussia Dortmund": 82.0, "Bayer Leverkusen": 93.3,
+        "RB Lipsk": 81.6, "VfB Stuttgart": 82.9, "Eintracht Frankfurt": 70.1,
+        "TSG Hoffenheim": 69.3, "FSV Mainz 05": 68.9, "SC Freiburg": 68.1,
+        "Werder Brema": 66.7, "VfL Wolfsburg": 63.7, "Borussia M'gladbach": 63.2,
+        "Union Berlin": 62.4, "FC Augsburg": 61.3, "1. FC Köln": 59.6,
+        "Hamburger SV": 57.6, "Hertha BSC": 54.5, "Schalke 04": 53.7
+    },
+    "🇪🇸 Hiszpania (La Liga)": {
+        "Real Madryt": 95.6, "FC Barcelona": 88.8, "Villarreal": 76.8,
+        "Sevilla": 68.7, "Atlético Madryt": 82.3, "Girona": 81.0,
+        "Real Sociedad": 80.3, "Athletic Bilbao": 78.9, "Real Betis": 71.3,
+        "Celta Vigo": 66.5, "Valencia": 65.7, "Getafe": 62.5,
+        "Espanyol": 56.4, "Granada": 55.9
+    },
+    "🇮🇹 Włochy (Serie A)": {
+        "Juventus": 83.3, "AC Milan": 82.1, "Inter Mediolan": 94.2,
+        "SSC Napoli": 77.9, "Atalanta": 84.7, "AS Roma": 81.2,
+        "Fiorentina": 75.7, "Bologna": 81.6, "Lazio": 80.2,
+        "Torino": 74.0, "Monza": 65.3, "Udinese": 63.0
+    },
+    "🇫🇷 Francja (Ligue 1)": {
+        "Paris Saint-Germain": 92.0, "OGC Nice": 72.5, "AS Monaco": 79.5,
+        "Lille OSC": 77.2, "RC Lens": 75.0, "Olympique Marsylia": 73.7,
+        "Olympique Lyon": 72.2, "Stade Brestois": 71.9, "Stade Rennais": 71.6,
+        "Toulouse": 65.5, "Guingamp": 63.4, "Stade de Reims": 62.9
+    },
+    "🇵🇹🇳🇱🇧🇪 Portugalia, Holandia i Belgia": {
+        "Benfica Lizbona": 79.3, "Sporting CP": 83.8, "FC Porto": 80.6,
+        "SC Braga": 67.3, "Feyenoord Rotterdam": 76.3, "AZ Alkmaar": 58.7,
+        "PSV Eindhoven": 80.1, "FC Twente": 61.0, "Ajax Amsterdam": 59.0,
+        "Royal Antwerp": 72.2, "KAA Gent": 64.1, "RSC Anderlecht": 67.9,
+        "Club Brugge": 78.3, "Union Saint-Gilloise": 73.4, "KRC Genk": 59.9
+    },
+    "🌐 Pozostałe ligi świata": {
+        "FC Basel (Szwajcaria)": 66.6, "Panathinaikos (Grecja)": 58.0,
+        "Olympiakos Pireus (Grecja)": 67.1, "Fenerbahçe (Turcja)": 74.6,
+        "Galatasaray (Turcja)": 74.3, "Beşiktaş (Turcja)": 55.2,
+        "Al-Hilal (Arabia Saud.)": 72.9, "Al-Nassr (Arabia Saud.)": 62.8,
+        "Slavia Praga (Czechy)": 69.5, "Sparta Praga (Czechy)": 68.3,
+        "Viktoria Pilzno (Czechy)": 58.9, "RB Salzburg (Austria)": 68.5,
+        "Sturm Graz (Austria)": 66.1, "Dinamo Zagrzeb (Chorwacja)": 67.5,
+        "Bodø/Glimt (Norwegia)": 66.9, "Molde FK (Norwegia)": 58.1,
+        "Malmö FF (Szwecja)": 58.1, "APOEL Nikozja (Cypr)": 58.0,
+        "FC Kopenhaga (Dania)": 66.3, "Maccabi Tel Awiw (Izrael)": 65.9,
+        "Celtic Glasgow (Szkocja)": 65.1, "Rangers FC (Szkocja)": 62.7,
+        "Inter Miami (USA)": 57.9, "Inna drużyna (BASE)": 53.6
+    }
+}
+
 
 # Nagłówek strony
 st.title("⚽ Symulator Meczu Piłkarskiego")
